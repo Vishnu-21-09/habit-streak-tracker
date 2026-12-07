@@ -6,7 +6,7 @@ const APP_SHELL_URLS = [
   "./script.js",
   "./firebase-config.js",
   "./manifest.json",
-  "./icons/icon-192.png",
+  "./icon-192.png",
   "./icons/icon-512.png"
 ];
 
