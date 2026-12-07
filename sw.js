@@ -7,7 +7,7 @@ const APP_SHELL_URLS = [
   "./firebase-config.js",
   "./manifest.json",
   "./icon-192.png",
-  "./icons/icon-512.png"
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
