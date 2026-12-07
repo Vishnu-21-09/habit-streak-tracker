@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <div class="header-title-group">
+        <p id="greeting-text" class="greeting-text">Good day</p>
+        <h1>Habit Tracker</h1>
+        <p id="motivation-quote" class="app-subtitle">Small steps every day build lasting change.</p>
+      </div>
+
+      <div class="header-actions">
+        <button id="theme-toggle" type="button" class="secondary-button" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark mode</span>
+        </button>
+        <button id="export-button" type="button" class="secondary-button">
+          Export JSON
+        </button>
+        <button id="import-button" type="button" class="secondary-button">
+          Import JSON
+        </button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-label="Daily progress">
+      <div class="progress-ring-wrap" aria-hidden="true">
+        <svg class="progress-ring" viewBox="0 0 64 64">
+          <circle class="progress-ring-bg" cx="32" cy="32" r="26"></circle>
+          <circle id="progress-ring-circle" class="progress-ring-fill" cx="32" cy="32" r="26"></circle>
+        </svg>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-copy">
+        <p id="progress-summary" class="progress-summary">0 of 0 habits done today</p>
+        <p id="progress-subtext" class="progress-subtext">Add your first habit below to get started.</p>
+      </div>
+    </section>
+
+    <p id="status-message" class="status-message" role="status" aria-live="polite" hidden></p>
+
+    <form id="habit-form" class="habit-form">
+      <div class="habit-form-main">
+        <div class="emoji-picker-wrap">
+          <button
+            id="new-emoji-btn"
+            type="button"
+            class="emoji-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Choose habit icon"
+            title="Choose habit icon"
+          >✨</button>
+          <div id="emoji-popover" class="emoji-popover" role="listbox" aria-label="Habit icons" hidden></div>
+        </div>
+
+        <label for="habit-input" class="sr-only">New habit</label>
+        <input
+          id="habit-input"
+          class="habit-input"
+          type="text"
+          name="habit"
+          placeholder="Enter a new habit..."
+          autocomplete="off"
+        >
+        <button type="submit" class="add-button">Add habit</button>
+      </div>
+
+      <div id="new-color-swatches" class="color-picker-row" role="radiogroup" aria-label="Choose habit color"></div>
+    </form>
+
+    <section class="habit-list-area" aria-label="Habits">
+      <ul id="habit-list" class="habit-list" aria-live="polite"></ul>
+    </section>
+
+    <section id="heatmap-section" class="heatmap-section" aria-label="12-month activity heatmap">
+      <div class="heatmap-header">
+        <div>
+          <h2 class="heatmap-title">Activity (Last 12 Months)</h2>
+          <p class="heatmap-hint">Click any square to see completed habits for that day.</p>
+        </div>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span>Less</span>
+          <span class="heatmap-cell heatmap-legend-cell" data-level="0"></span>
+          <span class="heatmap-cell heatmap-legend-cell" data-level="1"></span>
+          <span class="heatmap-cell heatmap-legend-cell" data-level="2"></span>
+          <span class="heatmap-cell heatmap-legend-cell" data-level="3"></span>
+          <span class="heatmap-cell heatmap-legend-cell" data-level="4"></span>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div class="heatmap-scroll">
+        <div class="heatmap-layout">
+          <div id="heatmap-months" class="heatmap-months" aria-hidden="true"></div>
+          <div class="heatmap-weekdays" aria-hidden="true">
+            <span class="heatmap-weekday" style="grid-row: 2;">Mon</span>
+            <span class="heatmap-weekday" style="grid-row: 4;">Wed</span>
+            <span class="heatmap-weekday" style="grid-row: 6;">Fri</span>
+          </div>
+          <div id="heatmap-grid" class="heatmap-grid" role="grid" aria-label="Daily completions over the last 12 months"></div>
+        </div>
+      </div>
+
+      <div id="heatmap-tooltip" class="heatmap-tooltip" role="tooltip" hidden></div>
+
+      <div id="heatmap-detail" class="heatmap-detail" hidden>
+        <div class="heatmap-detail-header">
+          <h3 id="heatmap-detail-title" class="heatmap-detail-title"></h3>
+          <button id="heatmap-detail-close" type="button" class="action-button" aria-label="Close day details">
+            Close
+          </button>
+        </div>
+        <ul id="heatmap-detail-list" class="heatmap-detail-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
